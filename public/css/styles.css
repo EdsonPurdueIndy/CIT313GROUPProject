@@ -1,0 +1,25 @@
+.note{
+    width: 400px;
+    height: 400px;
+    background-color: blue;
+    padding: 5px;
+    border: 3px dashed yellow;
+    color: yellow;  
+}
+.note img{
+    width: 80px;
+    height: 80px;
+    
+}
+
+.takenote{
+    font-weight: bolder;
+    background-color: black;
+    color: goldenrod;
+}
+
+footer{
+    margin-top: auto;
+}
+
+

@@ -1,0 +1,83 @@
+<%- include('../partials/head.ejs') %>
+
+<body>
+  <div class="mt-4 p-5 bg-warning text-white rounded", style="text-align: center;">
+    <h1><%= title %></h1>
+  </div>
+
+  <%- include('../partials/menu.ejs') %>
+
+  <div class="container my-3">
+    <div class="row g-3">
+      <% data.forEach((product) => { %>
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+          <div class="card h-100">
+            <div class="position-relative p-2">
+              <img
+                src="<%= product.image %>"
+                alt="<%= product.ProductName %>"
+                class="img-fluid"
+                style="width: 100%; height: 160px; object-fit: cover; border-radius: .5rem;"
+              >
+              <% if (product.onSale) { %>
+                <img
+                  src="/images/Sale.png"
+                  alt="Sale"
+                  class="position-absolute top-0 end-0"
+                  style="width: 56px; height: auto; transform: translate(-6px, 6px);"
+                >
+              <% } %>
+            </div>
+
+            <div class="card-body d-flex flex-column">
+              <h6 class="card-title mb-1"><%= product.ProductName %></h6>
+              <div class="text-muted small mb-1"><%= product.promotion %></div>
+              <div class="fw-semibold mb-3"><%= product.price %></div>
+
+              <div class="mt-auto">
+                <button
+                type="button"
+                class="parking btn btn-warning w-100"
+                data-bs-toggle="modal"
+                data-bs-target="#parkingModal"
+                data-product-id="<%= product.id %>"
+              >
+                More Info!
+              </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div>
+    <%- include("../partials/footer.ejs") %>
+  </div>
+
+  <%- include("../partials/parkingmodal.ejs") %>
+
+  <script>
+    // Parse data and build a quick id -> product lookup
+    const products = JSON.parse('<%- JSON.stringify(data) %>');
+    const productById = Object.fromEntries(products.map(p => [String(p.id), p]));
+
+    // Modal button handlers
+    document.querySelectorAll('.parking').forEach(btn => {
+      btn.addEventListener('click', (event) => {
+        const id = String(event.currentTarget.dataset.productId);
+        const prod = productById[id];
+        if (!prod) return;
+
+        const parkingInfoEl = document.querySelector('#parking_info');
+        const parkingTitleEl = document.querySelector('#parking_for_meeting');
+
+        // Adjust these two lines to whatever fields you want to show in the modal
+        if (parkingInfoEl)  parkingInfoEl.textContent  = "Name: "+ prod.ProductName;
+        if (parkingTitleEl) parkingTitleEl.textContent = "Specification: " + prod.ProductInfo || 'Details';
+      });
+    });
+  </script>
+</body>
+</html>
